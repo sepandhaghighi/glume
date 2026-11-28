@@ -151,14 +151,20 @@ def test_collect_files_silences_read_errors_when_not_verbose(tmp_path, capsys):
 
 
 def test_collect_files_resets_previous_statistics(tmp_path):
-    (tmp_path / "first.txt").write_text("first", encoding="utf-8")
+    first = tmp_path / "first.txt"
+    first.write_text("first", encoding="utf-8")
+
     packer = Glume(tmp_path)
     packer.collect_files()
 
-    (tmp_path / "second.txt").write_text("second", encoding="utf-8")
+    first.unlink()
+    second = tmp_path / "second.txt"
+    second.write_text("second", encoding="utf-8")
+
     packer.collect_files()
 
-    assert set(packer.get_stats()["included"]) == {"first.txt", "second.txt"}
+    assert packer.get_stats()["included"] == ["second.txt"]
+    assert packer.get_stats()["included_count"] == 1
 
 
 def test_pack_uses_default_template_and_includes_tree(tmp_path):
@@ -392,6 +398,45 @@ def test_from_config_loads_glume_file(tmp_path):
     assert packer._active_includes == ["*.py"]
 
 
+def test_from_config_overrides_config_values(tmp_path):
+    packer = Glume.from_config(
+        config={
+            "include_tree": True,
+            "verbose": False,
+            "use_gitignore": False,
+            "custom_template": "CONFIG",
+        },
+        target_dir=tmp_path,
+        include_tree=False,
+        verbose=True,
+        use_gitignore=True,
+        custom_template="OVERRIDE",
+    )
+
+    assert packer.include_tree is False
+    assert packer.verbose is True
+    assert packer.custom_template == "OVERRIDE"
+
+
+def test_from_config_auto_discover_without_config_file(tmp_path):
+    packer = Glume.from_config(
+        target_dir=tmp_path,
+        auto_discover=True,
+    )
+
+    assert packer.target_dir == tmp_path.resolve()
+    assert packer.include_patterns is None
+    assert packer.include_tree is True
+
+
+def test_from_config_uses_target_dir_from_config(tmp_path):
+    packer = Glume.from_config(
+        config={"target_dir": str(tmp_path)}
+    )
+
+    assert packer.target_dir == tmp_path.resolve()
+
+
 def test_default_report_pattern_is_ignored(tmp_path):
     report = tmp_path / "glume_report_old.txt"
     regular_file = tmp_path / "hello.txt"
@@ -531,6 +576,70 @@ def test_remove_ignore_pattern(tmp_path):
 
     assert "*.log" not in packer.ignore_patterns
     assert packer.ignore_patterns == DEFAULT_IGNORE_PATTERNS
+
+
+def test_remove_default_ignore_pattern(tmp_path):
+    packer = Glume(target_dir=tmp_path)
+
+    packer.remove_ignore_pattern(DEFAULT_IGNORE_PATTERNS[0])
+
+    assert DEFAULT_IGNORE_PATTERNS[0] in packer.ignore_patterns
+
+
+def test_remove_non_existing_ignore_pattern(tmp_path):
+    packer = Glume(target_dir=tmp_path)
+
+    original = packer.ignore_patterns.copy()
+    packer.remove_ignore_pattern("missing.log")
+
+    assert packer.ignore_patterns == original
+
+
+def test_remove_non_existing_include_pattern(tmp_path):
+    packer = Glume(
+        target_dir=tmp_path,
+        include_patterns=["*.py"],
+    )
+
+    packer.remove_include_pattern("*.md")
+
+    assert packer.include_patterns == ["*.py"]
+
+
+
+def test_add_ignore_pattern_preserves_existing_patterns(tmp_path):
+    packer = Glume(target_dir=tmp_path, ignore_patterns=["*.log"])
+
+    packer.add_ignore_pattern("*.tmp")
+
+    assert packer.ignore_patterns == [
+        "*.log",
+        "*.tmp",
+        *DEFAULT_IGNORE_PATTERNS,
+    ]
+
+
+def test_add_include_pattern_without_existing_patterns(tmp_path):
+    packer = Glume(target_dir=tmp_path)
+
+    packer.add_include_pattern("*.py")
+
+    assert packer.include_patterns == ["*.py"]
+
+
+def test_save_creates_output_file_in_nested_directory(tmp_path):
+    output_dir = tmp_path / "reports"
+    output_dir.mkdir()
+    output = output_dir / "context.txt"
+
+    (tmp_path / "hello.txt").write_text("hello", encoding="utf-8")
+
+    packer = Glume(tmp_path)
+    result = packer.save(output)
+
+    assert result == output.resolve()
+    assert output.exists()
+    assert "hello" in output.read_text(encoding="utf-8")
 
 
 def test_set_include_patterns(tmp_path):
