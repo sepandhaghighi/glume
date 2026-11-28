@@ -132,6 +132,21 @@ def _validate_include_patterns(include_patterns: Any) -> None:
             _validate_non_empty_string(pattern, "include_patterns[{index}]".format(index=index))
 
 
+def _validate_patterns(patterns: Any, name: str) -> None:
+    """
+    Validate the patterns.
+    
+    :param patterns: Optional list of glob patterns for files and directories.
+    :param name: patterns name
+    """
+    if patterns is not None:
+        if not isinstance(patterns, list):
+            raise GlumeValidationError(PATTERNS_TYPE_ERROR.format(name=name))
+
+        for index, pattern in enumerate(patterns):
+            _validate_non_empty_string(pattern, "{name}[{index}]".format(name=name, index=index))
+
+
 def _validate_use_gitignore(use_gitignore: Any) -> None:
     """
     Validate the use_gitignore argument.
