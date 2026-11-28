@@ -163,18 +163,12 @@ def test_validation_error_for_invalid_config_file(tmp_path):
     config_file = tmp_path / "config.toml"
     config_file.write_text("invalid = [", encoding="utf-8")
 
-    with pytest.raises(
-        GlumeValidationError,
-        match="Failed to load config file",
-    ):
+    with pytest.raises(GlumeValidationError, match="Failed to load config file"):
         Glume.from_config(config=config_file, target_dir=tmp_path)
 
 
 def test_validation_error_for_invalid_config_boolean(tmp_path):
-    with pytest.raises(
-        GlumeValidationError,
-        match="include_tree must be a boolean",
-    ):
+    with pytest.raises(GlumeValidationError, match="include_tree must be a boolean"):
         Glume.from_config(
             config={"include_tree": "yes"},
             target_dir=tmp_path,

@@ -317,14 +317,8 @@ def test_cli_config_argument(monkeypatch, tmp_path):
         captured.update(kwargs)
         return MagicMock()
 
-    with patch(
-        "glume.cli.Glume.from_config",
-        side_effect=fake_from_config,
-    ):
-        run_cli(
-            monkeypatch,
-            [str(source), "--config", str(config)],
-        )
+    with patch("glume.cli.Glume.from_config", side_effect=fake_from_config):
+        run_cli(monkeypatch, [str(source), "--config", str(config)])
 
     assert captured["config"] == str(config)
 
@@ -336,20 +330,14 @@ def test_cli_without_directory_argument(monkeypatch):
         captured.update(kwargs)
         return MagicMock()
 
-    with patch(
-        "glume.cli.Glume.from_config",
-        side_effect=fake_from_config,
-    ):
+    with patch("glume.cli.Glume.from_config", side_effect=fake_from_config):
         run_cli(monkeypatch, [])
 
     assert captured["target_dir"] is None
 
 
 def test_cli_save_error_exits(monkeypatch, tmp_path, capsys):
-    with patch(
-        "glume.cli.Glume.save",
-        side_effect=PermissionError("permission denied"),
-    ):
+    with patch("glume.cli.Glume.save", side_effect=PermissionError("permission denied")):
         with pytest.raises(SystemExit) as exc:
             run_cli(monkeypatch, [str(tmp_path)])
 
@@ -357,9 +345,7 @@ def test_cli_save_error_exits(monkeypatch, tmp_path, capsys):
     assert "Error during packing: permission denied" in capsys.readouterr().err
 
 
-def test_cli_stdout_keeps_success_message_on_stderr(
-    monkeypatch, tmp_path, capsys
-):
+def test_cli_stdout_keeps_success_message_on_stderr(monkeypatch, tmp_path, capsys):
     with patch("glume.cli.Glume.pack", return_value="packed content"):
         run_cli(monkeypatch, [str(tmp_path), "--stdout"])
 
@@ -374,7 +360,7 @@ def test_cli_reads_utf8_template(monkeypatch, tmp_path):
     source.mkdir()
 
     template = tmp_path / "template.j2"
-    template.write_text("سلام {{ files|length }}", encoding="utf-8")
+    template.write_text("تست {{ files|length }}", encoding="utf-8")
 
     captured = {}
 
@@ -382,13 +368,7 @@ def test_cli_reads_utf8_template(monkeypatch, tmp_path):
         captured.update(kwargs)
         return MagicMock()
 
-    with patch(
-        "glume.cli.Glume.from_config",
-        side_effect=fake_from_config,
-    ):
-        run_cli(
-            monkeypatch,
-            [str(source), "--template", str(template)],
-        )
+    with patch("glume.cli.Glume.from_config", side_effect=fake_from_config):
+        run_cli(monkeypatch, [str(source), "--template", str(template)])
 
-    assert captured["custom_template"] == "سلام {{ files|length }}"
+    assert captured["custom_template"] == "تست {{ files|length }}"

@@ -430,9 +430,7 @@ def test_from_config_auto_discover_without_config_file(tmp_path):
 
 
 def test_from_config_uses_target_dir_from_config(tmp_path):
-    packer = Glume.from_config(
-        config={"target_dir": str(tmp_path)}
-    )
+    packer = Glume.from_config(config={"target_dir": str(tmp_path)})
 
     assert packer.target_dir == tmp_path.resolve()
 
