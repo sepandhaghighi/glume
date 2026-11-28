@@ -303,3 +303,92 @@ def test_cli_info_argument(monkeypatch, capsys):
     captured = capsys.readouterr()
     assert GLUME_REPO in captured.out
     assert OVERVIEW in captured.out
+
+
+def test_cli_config_argument(monkeypatch, tmp_path):
+    source = tmp_path / "source"
+    source.mkdir()
+    config = tmp_path / ".glume"
+    config.write_text("", encoding="utf-8")
+
+    captured = {}
+
+    def fake_from_config(**kwargs):
+        captured.update(kwargs)
+        return MagicMock()
+
+    with patch(
+        "glume.cli.Glume.from_config",
+        side_effect=fake_from_config,
+    ):
+        run_cli(
+            monkeypatch,
+            [str(source), "--config", str(config)],
+        )
+
+    assert captured["config"] == str(config)
+
+
+def test_cli_without_directory_argument(monkeypatch):
+    captured = {}
+
+    def fake_from_config(**kwargs):
+        captured.update(kwargs)
+        return MagicMock()
+
+    with patch(
+        "glume.cli.Glume.from_config",
+        side_effect=fake_from_config,
+    ):
+        run_cli(monkeypatch, [])
+
+    assert captured["target_dir"] is None
+
+
+def test_cli_save_error_exits(monkeypatch, tmp_path, capsys):
+    with patch(
+        "glume.cli.Glume.save",
+        side_effect=PermissionError("permission denied"),
+    ):
+        with pytest.raises(SystemExit) as exc:
+            run_cli(monkeypatch, [str(tmp_path)])
+
+    assert exc.value.code == 1
+    assert "Error during packing: permission denied" in capsys.readouterr().err
+
+
+def test_cli_stdout_keeps_success_message_on_stderr(
+    monkeypatch, tmp_path, capsys
+):
+    with patch("glume.cli.Glume.pack", return_value="packed content"):
+        run_cli(monkeypatch, [str(tmp_path), "--stdout"])
+
+    captured = capsys.readouterr()
+
+    assert captured.out == "packed content"
+    assert "Context packed successfully" in captured.err
+
+
+def test_cli_reads_utf8_template(monkeypatch, tmp_path):
+    source = tmp_path / "source"
+    source.mkdir()
+
+    template = tmp_path / "template.j2"
+    template.write_text("سلام {{ files|length }}", encoding="utf-8")
+
+    captured = {}
+
+    def fake_from_config(**kwargs):
+        captured.update(kwargs)
+        return MagicMock()
+
+    with patch(
+        "glume.cli.Glume.from_config",
+        side_effect=fake_from_config,
+    ):
+        run_cli(
+            monkeypatch,
+            [str(source), "--template", str(template)],
+        )
+
+    assert captured["custom_template"] == "سلام {{ files|length }}"
