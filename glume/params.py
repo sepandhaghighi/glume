@@ -19,6 +19,7 @@ CUSTOM_TEMPLATE_TYPE_ERROR = "custom_template must be a non-empty string or None
 
 IGNORE_PATTERNS_TYPE_ERROR = "ignore_patterns must be a list of non-empty strings or None."
 INCLUDE_PATTERNS_TYPE_ERROR = "include_patterns must be a list of non-empty strings or None."
+PATTERNS_TYPE_ERROR = "{name} must be a list of non-empty strings or None."
 
 INVALID_CONFIG_TYPE_ERROR = "config must be str, pathlib.Path, or dict."
 INVALID_CONFIG_FILE_ERROR = "Failed to load config file: {error}"
