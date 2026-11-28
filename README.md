@@ -163,7 +163,6 @@ result = packer.pack()
 > [!NOTE]
 > `Glume.from_config()` supports loading configuration from a TOML file or dictionary. Explicit arguments take precedence over configuration values.
 
-
 #### Statistics
 
 You can retrieve file processing statistics after packing:
