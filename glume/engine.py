@@ -26,8 +26,6 @@ from .utils import (
     _filter_ignored_directories,
     _validate_target_dir,
     _validate_custom_template,
-    _validate_ignore_patterns,
-    _validate_include_patterns,
     _validate_use_gitignore,
     _validate_include_tree,
     _validate_verbose,
@@ -270,7 +268,7 @@ class Glume:
         
         :param ignore_patterns: Optional list of glob patterns for files and directories to ignore.
         """
-        _validate_ignore_patterns(ignore_patterns)
+        _validate_patterns(ignore_patterns, "ignore_patterns")
 
         patterns = list(ignore_patterns) if ignore_patterns else []
 
@@ -312,7 +310,7 @@ class Glume:
         
         :param include_patterns: Optional list of glob patterns for files and directories to include.
         """
-        _validate_include_patterns(include_patterns)
+        _validate_patterns(include_patterns, "include_patterns")
 
         self._active_includes = list(include_patterns) if include_patterns else None
 
