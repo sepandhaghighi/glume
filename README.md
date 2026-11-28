@@ -82,22 +82,36 @@ Save the packed output to a file:
 python -m glume ./my-project -o context.txt
 ```
 
+Print the packed content to standard output:
+
+```bash
+python -m glume ./my-project --stdout
+```
+
+Use a configuration file:
+
+```bash
+python -m glume ./my-project --config .glume
+```
+
 #### Options
 
-| Option           | Description                                               | Default           |
-| ---------------- | --------------------------------------------------------- | ----------------- |
-| `directory`      | Target directory to pack (positional argument)            | `.`               |
-| `--directory`    | Target directory to pack (optional argument)              | None              |
-| `-o, --output`   | Output file path                                          | Standard output   |
-| `-t, --template` | Path to a custom Jinja2 template file                     | Built-in template |
-| `--no-tree`      | Disable directory structure tree inclusion                | Enabled           |
-| `-i, --ignore`   | Glob patterns to ignore (can be used multiple times)      | None              |
-| `--include`      | Glob patterns to include (can be used multiple times)     | None              |
-| `--git-ignore`   | Load and apply rules from the project's `.gitignore` file | Disabled          |
-| `-v, --verbose`  | Display warnings for unreadable files                     | Disabled          |
-| `--stats`        | Display detailed file processing statistics               | Disabled          |
-| `--version`      | Display Glume version                                     | Disabled          |
-| `--info`         | Display Glume info                                        | Disabled          |
+| Option           | Description                                               | Default                          |
+| ---------------- | --------------------------------------------------------- | -------------------------------- |
+| `directory`      | Target directory to pack (positional argument)            | Current directory                |
+| `--directory`    | Target directory to pack (optional argument)              | None                             |
+| `-c, --config`   | Path to a Glume config file                               | None                             |
+| `--stdout`       | Print the packed content to standard output               | Disabled                         |
+| `-o, --output`   | Output file path                                          | Automatically generated report   |
+| `-t, --template` | Path to a custom Jinja2 template file                     | Built-in template                |
+| `--no-tree`      | Disable directory structure tree inclusion                | Enabled                          |
+| `-i, --ignore`   | Glob patterns to ignore (can be used multiple times)      | None                             |
+| `--include`      | Glob patterns to include (can be used multiple times)     | None                             |
+| `--git-ignore`   | Load and apply rules from the project's `.gitignore` file | Disabled                         |
+| `-v, --verbose`  | Display warnings for unreadable files                     | Disabled                         |
+| `--stats`        | Display detailed file processing statistics               | Disabled                         |
+| `--version`      | Display Glume version                                     | Disabled                         |
+| `--info`         | Display Glume info                                        | Disabled                         |
 
 > [!NOTE]
 > `--directory` replaces `directory` if both are provided.
@@ -122,6 +136,15 @@ with open("context.txt", "w", encoding="utf-8") as f:
     f.write(result)
 ```
 
+```python
+packer = Glume.from_config(
+    config=".glume",
+    target_dir="./my-project"
+)
+
+result = packer.pack()
+```
+
 #### Parameters
 
 | Parameter         | Type                  | Description                                                      | Default           |
@@ -136,6 +159,10 @@ with open("context.txt", "w", encoding="utf-8") as f:
 
 > [!NOTE]
 > When both `include_patterns` and `ignore_patterns` are provided, ignore patterns always take precedence.
+
+> [!NOTE]
+> `Glume.from_config()` supports loading configuration from a TOML file or dictionary. Explicit arguments take precedence over configuration values.
+
 
 #### Statistics
 
@@ -169,6 +196,19 @@ packer = Glume(
 )
 
 result = packer.pack()
+```
+
+### Configuration File
+
+You can define your settings in a **TOML** configuration file (typically named `.glume`):
+
+```toml
+target_dir = "./my-project"
+include_patterns = ["*.py", "*.md"]
+ignore_patterns = ["*.pyc", "__pycache__"]
+use_gitignore = true
+include_tree = true
+verbose = false
 ```
 
 ## Issues & Bug Reports			
