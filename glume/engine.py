@@ -26,6 +26,7 @@ from .utils import (
     _filter_ignored_directories,
     _validate_target_dir,
     _validate_custom_template,
+    _validate_patterns,
     _validate_use_gitignore,
     _validate_include_tree,
     _validate_verbose,
