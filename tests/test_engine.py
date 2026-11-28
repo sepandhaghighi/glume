@@ -614,8 +614,8 @@ def test_add_ignore_pattern_preserves_existing_patterns(tmp_path):
 
     assert packer.ignore_patterns == [
         "*.log",
-        "*.tmp",
         *DEFAULT_IGNORE_PATTERNS,
+        "*.tmp",
     ]
 
 

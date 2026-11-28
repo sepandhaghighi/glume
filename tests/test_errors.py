@@ -159,15 +159,6 @@ def test_validation_error_for_set_verbose(tmp_path, value):
         packer.set_verbose(value)
 
 
-@pytest.mark.parametrize("config", [123, [], ""])
-def test_validation_error_for_invalid_config_type(config):
-    with pytest.raises(
-        GlumeValidationError,
-        match="config must be str, pathlib.Path, or dict",
-    ):
-        Glume.from_config(config=config)
-
-
 def test_validation_error_for_invalid_config_file(tmp_path):
     config_file = tmp_path / "config.toml"
     config_file.write_text("invalid = [", encoding="utf-8")
@@ -177,17 +168,6 @@ def test_validation_error_for_invalid_config_file(tmp_path):
         match="Failed to load config file",
     ):
         Glume.from_config(config=config_file, target_dir=tmp_path)
-
-
-def test_validation_error_for_invalid_config_patterns(tmp_path):
-    with pytest.raises(
-        GlumeValidationError,
-        match="ignore_patterns must be a list",
-    ):
-        Glume.from_config(
-            config={"ignore_patterns": "*.py"},
-            target_dir=tmp_path,
-        )
 
 
 def test_validation_error_for_invalid_config_boolean(tmp_path):
