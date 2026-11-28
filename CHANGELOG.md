@@ -27,6 +27,7 @@ and this project adheres to [Semantic Versioning](http://semver.org/spec/v2.0.0.
 - `set_include_tree` method
 - `set_verbose` method
 ### Changed
+- `README.md` updated
 - Test system modified
 - Validation system modified
 - Default values moved to `params.py`
