@@ -150,6 +150,7 @@ def main():
         use_gitignore=args.git_ignore,
         include_tree=not args.no_tree if args.no_tree is not None else None,
         verbose=args.verbose,
+        auto_discover=True,
     )
 
     try:
