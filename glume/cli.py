@@ -19,7 +19,11 @@ def _print_glume_help() -> None:
 
 
 def _print_stats(stats: dict) -> None:
-    """Print file processing statistics."""
+    """
+    Print file processing statistics.
+    
+    :param stats: Dictionary containing packing statistics.
+    """
     print("\n--- Glume Execution Statistics ---", file=sys.stderr)
     print(f"   Included Files: {stats['included_count']}", file=sys.stderr)
     print(f"   Ignored Paths:  {stats['ignored_count']}", file=sys.stderr)
