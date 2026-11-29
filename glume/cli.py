@@ -21,7 +21,7 @@ def _print_glume_help() -> None:
 def _print_stats(stats: dict) -> None:
     """
     Print file processing statistics.
-    
+
     :param stats: Dictionary containing packing statistics.
     """
     print("\n--- Glume Execution Statistics ---", file=sys.stderr)
@@ -130,7 +130,7 @@ def main():
     if args.info:
         _print_glume_help()
         return
-    
+
     directory = args.directory_optional if args.directory_optional is not None else args.directory
 
     template_content = None

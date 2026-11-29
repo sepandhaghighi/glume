@@ -77,7 +77,7 @@ def _validate_non_empty_string(value: Any, name: str) -> None:
 def _validate_target_dir(target_dir: Any) -> None:
     """
     Validate the target directory.
-    
+
     :param target_dir: Root directory containing files to pack.
     """
     if not isinstance(target_dir, (str, Path)):
@@ -95,7 +95,7 @@ def _validate_target_dir(target_dir: Any) -> None:
 def _validate_custom_template(custom_template: Any) -> None:
     """
     Validate the custom template.
-    
+
     :param custom_template: Optional Jinja2 template string for rendering the output.
     """
     if custom_template is not None:
@@ -106,7 +106,7 @@ def _validate_custom_template(custom_template: Any) -> None:
 def _validate_patterns(patterns: Any, name: str) -> None:
     """
     Validate the patterns.
-    
+
     :param patterns: Optional list of glob patterns for files and directories.
     :param name: patterns name
     """
@@ -121,7 +121,7 @@ def _validate_patterns(patterns: Any, name: str) -> None:
 def _validate_use_gitignore(use_gitignore: Any) -> None:
     """
     Validate the use_gitignore argument.
-    
+
     :param use_gitignore: If True, loads ignore patterns from the root directory's .gitignore file.
     """
     if not isinstance(use_gitignore, bool):
@@ -131,7 +131,7 @@ def _validate_use_gitignore(use_gitignore: Any) -> None:
 def _validate_include_tree(include_tree: Any) -> None:
     """
     Validate the include_tree argument.
-    
+
     :param include_tree: If True, includes the directory tree in the output.
     """
     if not isinstance(include_tree, bool):
@@ -141,7 +141,7 @@ def _validate_include_tree(include_tree: Any) -> None:
 def _validate_verbose(verbose: Any) -> None:
     """
     Validate the verbose argument.
-    
+
     :param verbose: If True, prints warnings when files cannot be read.
     """
     if not isinstance(verbose, bool):

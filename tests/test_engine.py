@@ -526,6 +526,7 @@ def test_pattern_properties_return_copies(tmp_path):
     assert packer.ignore_patterns == ["*.log", *DEFAULT_IGNORE_PATTERNS]
     assert packer.include_patterns == ["*.py"]
 
+
 def test_set_target_dir(tmp_path):
     packer = Glume()
     packer.set_target_dir(tmp_path)
@@ -601,7 +602,6 @@ def test_remove_non_existing_include_pattern(tmp_path):
     packer.remove_include_pattern("*.md")
 
     assert packer.include_patterns == ["*.py"]
-
 
 
 def test_add_ignore_pattern_preserves_existing_patterns(tmp_path):

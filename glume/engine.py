@@ -162,7 +162,7 @@ class Glume:
 
         prompt = Prompt(template=prompt_template)
         return prompt.render()
-    
+
     def save(self, output_path: Optional[Union[str, Path]] = None) -> Path:
         """
         Pack directory contents and save them to a file.
@@ -209,7 +209,7 @@ class Glume:
     ) -> "Glume":
         """
         Create a Glume instance from a config file or dictionary.
-        
+
         :param config: Glume config.
         :param target_dir: Root directory containing files to pack.
         :param custom_template: Optional Jinja2 template string for rendering the output.
@@ -229,10 +229,14 @@ class Glume:
         resolved_include_patterns = list(loaded_config.get("include_patterns", []))
         resolved_include_patterns.extend(include_patterns or [])
 
-        resolved_target_dir = target_dir if target_dir is not None else loaded_config.get("target_dir", DEFAULT_TARGET_DIR)
-        resolved_custom_template = custom_template if custom_template is not None else loaded_config.get("custom_template")
-        resolved_use_gitignore = use_gitignore if use_gitignore is not None else loaded_config.get("use_gitignore", DEFAULT_USE_GITIGNORE)
-        resolved_include_tree = include_tree if include_tree is not None else loaded_config.get("include_tree", DEFAULT_INCLUDE_TREE)
+        resolved_target_dir = target_dir if target_dir is not None else loaded_config.get(
+            "target_dir", DEFAULT_TARGET_DIR)
+        resolved_custom_template = custom_template if custom_template is not None else loaded_config.get(
+            "custom_template")
+        resolved_use_gitignore = use_gitignore if use_gitignore is not None else loaded_config.get(
+            "use_gitignore", DEFAULT_USE_GITIGNORE)
+        resolved_include_tree = include_tree if include_tree is not None else loaded_config.get(
+            "include_tree", DEFAULT_INCLUDE_TREE)
         resolved_verbose = verbose if verbose is not None else loaded_config.get("verbose", DEFAULT_VERBOSE)
 
         return cls(
@@ -244,20 +248,20 @@ class Glume:
             include_tree=resolved_include_tree,
             verbose=resolved_verbose,
         )
-    
+
     def set_target_dir(self, target_dir: Union[str, Path]) -> None:
         """
         Set the target directory.
-        
+
         :param target_dir: Root directory containing files to pack.
         """
         _validate_target_dir(target_dir)
         self._target_dir = Path(target_dir).resolve()
-    
+
     def set_custom_template(self, custom_template: Optional[str]) -> None:
         """
         Set the custom template.
-        
+
         :param custom_template: Optional Jinja2 template string for rendering the output.
         """
         _validate_custom_template(custom_template)
@@ -266,7 +270,7 @@ class Glume:
     def set_ignore_patterns(self, ignore_patterns: Optional[List[str]]) -> None:
         """
         Set the ignore patterns.
-        
+
         :param ignore_patterns: Optional list of glob patterns for files and directories to ignore.
         """
         _validate_patterns(ignore_patterns, "ignore_patterns")
@@ -278,11 +282,11 @@ class Glume:
                 patterns.append(pattern)
 
         self._active_ignores = patterns or None
-    
+
     def add_ignore_pattern(self, pattern: str) -> None:
         """
         Add an ignore pattern.
-        
+
         :param pattern: An ignore pattern
         """
         _validate_non_empty_string(pattern, "pattern")
@@ -293,7 +297,7 @@ class Glume:
     def remove_ignore_pattern(self, pattern: str) -> None:
         """
         Remove an ignore pattern.
-        
+
         :param pattern: An ignore pattern
         """
         _validate_non_empty_string(pattern, "pattern")
@@ -308,7 +312,7 @@ class Glume:
     def set_include_patterns(self, include_patterns: Optional[List[str]]) -> None:
         """
         Set the include patterns.
-        
+
         :param include_patterns: Optional list of glob patterns for files and directories to include.
         """
         _validate_patterns(include_patterns, "include_patterns")
@@ -318,7 +322,7 @@ class Glume:
     def add_include_pattern(self, pattern: str) -> None:
         """
         Add an include pattern.
-        
+
         :param pattern: An include pattern
         """
         _validate_non_empty_string(pattern, "pattern")
@@ -329,7 +333,7 @@ class Glume:
     def remove_include_pattern(self, pattern: str) -> None:
         """
         Remove an include pattern.
-        
+
         :param pattern: An include pattern
         """
         _validate_non_empty_string(pattern, "pattern")
@@ -344,7 +348,7 @@ class Glume:
     def set_include_tree(self, include_tree: bool) -> None:
         """
         Set whether the directory tree is included.
-        
+
         :param include_tree: If True, includes the directory tree in the output.
         """
         _validate_include_tree(include_tree)
@@ -353,12 +357,12 @@ class Glume:
     def set_verbose(self, verbose: bool) -> None:
         """
         Set whether verbose warnings are enabled.
-        
+
         :param verbose: If True, prints warnings when files cannot be read.
         """
         _validate_verbose(verbose)
         self._verbose = verbose
-    
+
     @property
     def target_dir(self) -> Path:
         """Return the target directory."""
