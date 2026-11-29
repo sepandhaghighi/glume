@@ -1,0 +1,6 @@
+target_dir = "."
+include_patterns = ["setup.py", "pyproject.toml", "requirements-*.txt", "README.md", "CHANGELOG.md", "glume", "tests", ".github/ISSUE_TEMPLATE/*"]
+ignore_patterns = [".git", ".gitignore"]
+use_gitignore = true
+include_tree = true
+verbose = false
