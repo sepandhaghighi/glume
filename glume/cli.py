@@ -18,6 +18,30 @@ def _print_glume_help() -> None:
     type_print(f"Repo : {GLUME_REPO}", mode=TypeMode.CHAR, delay=0.05)
 
 
+def _print_stats(stats: dict) -> None:
+    """Print file processing statistics."""
+    print("\n--- Glume Execution Statistics ---", file=sys.stderr)
+    print(f"   Included Files: {stats['included_count']}", file=sys.stderr)
+    print(f"   Ignored Paths:  {stats['ignored_count']}", file=sys.stderr)
+    print(f"   Binary Files:   {stats['binary_count']}", file=sys.stderr)
+    print(f"   Failed Files:   {stats['failed_count']}", file=sys.stderr)
+
+    if stats['ignored']:
+        print("\n  [Ignored Paths]:", file=sys.stderr)
+        for path in stats['ignored']:
+            print(f"    - {path}", file=sys.stderr)
+
+    if stats['binary']:
+        print("\n  [Binary Skipped]:", file=sys.stderr)
+        for path in stats['binary']:
+            print(f"    - {path}", file=sys.stderr)
+
+    if stats['failed']:
+        print("\n  [Failed to Read]:", file=sys.stderr)
+        for file in stats['failed']:
+            print(f"    - {file['path']} ({file['error']})", file=sys.stderr)
+
+
 def main():
     """Run the Glume command-line interface."""
     parser = argparse.ArgumentParser(
