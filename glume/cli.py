@@ -162,24 +162,4 @@ def main():
     print(f"Context packed successfully into: {out_path}", file=sys.stderr)
 
     if args.stats:
-        stats = packer.get_stats()
-        print("\n--- Glume Execution Statistics ---", file=sys.stderr)
-        print(f"   Included Files: {stats['included_count']}", file=sys.stderr)
-        print(f"   Ignored Paths:  {stats['ignored_count']}", file=sys.stderr)
-        print(f"   Binary Files:   {stats['binary_count']}", file=sys.stderr)
-        print(f"   Failed Files:   {stats['failed_count']}", file=sys.stderr)
-
-        if stats['ignored']:
-            print("\n  [Ignored Paths]:", file=sys.stderr)
-            for p in stats['ignored']:
-                print(f"    - {p}", file=sys.stderr)
-
-        if stats['binary']:
-            print("\n  [Binary Skipped]:", file=sys.stderr)
-            for f in stats['binary']:
-                print(f"    - {f}", file=sys.stderr)
-
-        if stats['failed']:
-            print("\n  [Failed to Read]:", file=sys.stderr)
-            for f in stats['failed']:
-                print(f"    - {f['path']} ({f['error']})", file=sys.stderr)
+        _print_stats(packer.get_stats())
