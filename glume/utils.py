@@ -74,7 +74,7 @@ def _load_config(
     if "custom_template_path" in data:
         template_path = data["custom_template_path"]
 
-        if not isinstance(template_path, str) or not template_path.strip():
+        if (not isinstance(template_path, (str, Path)) or (isinstance(template_path, str) and not template_path.strip())):
             raise GlumeValidationError(CUSTOM_TEMPLATE_PATH_TYPE_ERROR)
 
         template_path = Path(template_path)
