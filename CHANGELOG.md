@@ -5,6 +5,9 @@ The format is based on [Keep a Changelog](http://keepachangelog.com/en/1.0.0/)
 and this project adheres to [Semantic Versioning](http://semver.org/spec/v2.0.0.html).
 
 ## [Unreleased]
+### Fixed
+- Detect null bytes throughout a file when excluding binary files from collection.
+
 ## [0.3] - 2026-12-01
 ### Added
 - `--config` CLI argument

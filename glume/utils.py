@@ -241,8 +241,10 @@ def _is_binary_file(file_path: Path) -> bool:
     """
     try:
         with open(file_path, "rb") as check_file:
-            chunk = check_file.read(1024)
-            return b"\0" in chunk
+            for chunk in iter(lambda: check_file.read(64 * 1024), b""):
+                if b"\0" in chunk:
+                    return True
+            return False
     except OSError:
         return False
 

@@ -94,6 +94,18 @@ def test_collect_files_skips_binary_and_tracks_statistics(tmp_path):
     assert stats["binary"] == ["image.bin"]
 
 
+def test_collect_files_detects_binary_data_beyond_the_first_chunk(tmp_path):
+    text = "hello\n" * 20000
+    (tmp_path / "long.txt").write_text(text, encoding="utf-8")
+    (tmp_path / "late-null.bin").write_bytes(b"A" * (128 * 1024) + b"\x00")
+
+    packer = Glume(tmp_path)
+    files = packer.collect_files()
+    assert [item["path"] for item in files] == ["long.txt"]
+    assert files[0]["content"] == text
+    assert packer.get_stats()["binary"] == ["late-null.bin"]
+
+
 def test_collect_files_applies_file_and_directory_ignore_patterns(tmp_path):
     (tmp_path / "keep.txt").write_text("keep", encoding="utf-8")
     (tmp_path / "skip.log").write_text("skip", encoding="utf-8")
