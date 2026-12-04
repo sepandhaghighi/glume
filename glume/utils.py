@@ -25,7 +25,6 @@ from .params import (
 )
 
 
-
 def _load_config(
     directory: Union[str, Path],
     config_source: Optional[Union[str, Path, dict]] = None,

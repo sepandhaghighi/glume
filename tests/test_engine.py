@@ -729,10 +729,7 @@ def test_from_config_with_custom_template_path(tmp_path):
     template_file.write_text("## {{ file.path }}", encoding="utf-8")
 
     config = tmp_path / ".glume"
-    config.write_text(
-        'custom_template_path = "templates/report.j2"\n',
-        encoding="utf-8"
-    )
+    config.write_text('custom_template_path = "templates/report.j2"\n', encoding="utf-8")
 
     packer = Glume.from_config(
         config=config,

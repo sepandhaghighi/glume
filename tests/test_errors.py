@@ -207,10 +207,7 @@ def test_validation_error_when_both_custom_templates_are_configured(tmp_path):
         encoding="utf-8"
     )
 
-    with pytest.raises(
-        GlumeValidationError,
-        match="custom_template and custom_template_path cannot be configured together"
-    ):
+    with pytest.raises(GlumeValidationError, match="custom_template and custom_template_path cannot be configured together"):
         Glume.from_config(config=config, target_dir=tmp_path)
 
 
@@ -229,8 +226,5 @@ def test_validation_error_for_missing_custom_template_file(tmp_path):
         "custom_template_path": "missing.j2"
     }
 
-    with pytest.raises(
-        GlumeValidationError,
-        match="Failed to load custom template file"
-    ):
+    with pytest.raises(GlumeValidationError, match="Failed to load custom template file"):
         Glume.from_config(config=config, target_dir=tmp_path)
