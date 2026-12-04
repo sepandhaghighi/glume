@@ -9,6 +9,8 @@ and this project adheres to [Semantic Versioning](http://semver.org/spec/v2.0.0.
 - `custom_template_path` configuration option
 ### Changed
 - Binary file detection bug fixed
+- `README.md` updated
+- Test system modified
 ## [0.3] - 2026-12-01
 ### Added
 - `--config` CLI argument
