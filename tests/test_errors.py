@@ -197,3 +197,40 @@ def test_validation_error_for_set_include_patterns_items(tmp_path, pattern):
 
     with pytest.raises(GlumeValidationError):
         packer.set_include_patterns([pattern])
+
+
+def test_validation_error_when_both_custom_templates_are_configured(tmp_path):
+    config = tmp_path / ".glume"
+    config.write_text(
+        'custom_template = "inline"\n'
+        'custom_template_path = "template.j2"\n',
+        encoding="utf-8"
+    )
+
+    with pytest.raises(
+        GlumeValidationError,
+        match="custom_template and custom_template_path cannot be configured together"
+    ):
+        Glume.from_config(config=config, target_dir=tmp_path)
+
+
+@pytest.mark.parametrize("template_path", [123, "", "   "])
+def test_validation_error_for_invalid_custom_template_path(tmp_path, template_path):
+    config = {
+        "custom_template_path": template_path
+    }
+
+    with pytest.raises(GlumeValidationError):
+        Glume.from_config(config=config, target_dir=tmp_path)
+
+
+def test_validation_error_for_missing_custom_template_file(tmp_path):
+    config = {
+        "custom_template_path": "missing.j2"
+    }
+
+    with pytest.raises(
+        GlumeValidationError,
+        match="Failed to load custom template file"
+    ):
+        Glume.from_config(config=config, target_dir=tmp_path)
