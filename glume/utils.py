@@ -243,22 +243,35 @@ def _filter_ignored_directories(
             continue
 
         if include_patterns:
-            has_included_files = any(
-                _matches_patterns(
-                    (Path(current_root) / file).relative_to(target_dir).as_posix(),
-                    include_patterns
-                )
-                for current_root, _, files in os.walk(dir_path)
-                for file in files
-            )
-
-            if not has_included_files:
+            if not _has_included_files(dir_path, target_dir, include_patterns):
                 ignored.append(rel_path)
                 continue
 
         filtered.append(directory)
 
     return filtered, ignored
+
+
+def _has_included_files(
+    directory: Path,
+    target_dir: Path,
+    include_patterns: List[str],
+) -> bool:
+    """
+    Check whether a directory contains files matching include patterns.
+    
+    :param directory: The directory to search for files matching the include patterns.
+    :param target_dir: Root directory containing files to pack.
+    :param include_patterns: Optional list of glob patterns for files and directories to include.
+    """
+    return any(
+        _matches_patterns(
+            (Path(current_root) / file).relative_to(target_dir).as_posix(),
+            include_patterns
+        )
+        for current_root, _, files in os.walk(directory)
+        for file in files
+    )
 
 
 def _is_binary_file(file_path: Path) -> bool:
@@ -313,16 +326,7 @@ def _build_tree_structure(root_path: Path,
                     continue
 
                 if entry.is_dir():
-                    has_included_files = any(
-                        _matches_patterns(
-                            (Path(current_root) / file).relative_to(root_path).as_posix(),
-                            include_patterns
-                        )
-                        for current_root, _, files in os.walk(entry)
-                        for file in files
-                    )
-
-                    if not has_included_files:
+                    if not _has_included_files(entry, root_path, include_patterns):
                         continue
 
             valid_entries.append(entry)
