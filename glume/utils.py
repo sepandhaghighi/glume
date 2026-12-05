@@ -243,16 +243,7 @@ def _filter_ignored_directories(
             continue
 
         if include_patterns:
-            has_included_files = any(
-                _matches_patterns(
-                    (Path(current_root) / file).relative_to(target_dir).as_posix(),
-                    include_patterns
-                )
-                for current_root, _, files in os.walk(dir_path)
-                for file in files
-            )
-
-            if not has_included_files:
+            if not _has_included_files(dir_path, target_dir, include_patterns):
                 ignored.append(rel_path)
                 continue
 
