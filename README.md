@@ -208,7 +208,11 @@ ignore_patterns = ["*.pyc", "__pycache__"]
 use_gitignore = true
 include_tree = true
 verbose = false
+custom_template_path = "templates/report.j2"
 ```
+
+> [!NOTE]
+> Use either `custom_template` or `custom_template_path` in your configuration file, not both. Relative template paths are resolved from the `.glume` file's directory.
 
 ## Issues & Bug Reports			
 

@@ -16,6 +16,9 @@ TARGET_DIR_EMPTY_ERROR = "target_dir must not be empty."
 TARGET_DIR_INVALID_ERROR = "target_dir must exist and be a directory: {path}"
 
 CUSTOM_TEMPLATE_TYPE_ERROR = "custom_template must be a non-empty string or None."
+CUSTOM_TEMPLATE_PATH_TYPE_ERROR = "custom_template_path must be a non-empty string or pathlib.Path."
+CUSTOM_TEMPLATE_CONFIG_CONFLICT_ERROR = "custom_template and custom_template_path cannot be configured together."
+CUSTOM_TEMPLATE_PATH_ERROR = "Failed to load custom template file: {error}"
 
 PATTERNS_TYPE_ERROR = "{name} must be a list of non-empty strings or None."
 

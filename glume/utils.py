@@ -12,6 +12,9 @@ from .params import (
     TARGET_DIR_EMPTY_ERROR,
     TARGET_DIR_INVALID_ERROR,
     CUSTOM_TEMPLATE_TYPE_ERROR,
+    CUSTOM_TEMPLATE_PATH_TYPE_ERROR,
+    CUSTOM_TEMPLATE_CONFIG_CONFLICT_ERROR,
+    CUSTOM_TEMPLATE_PATH_ERROR,
     PATTERNS_TYPE_ERROR,
     BOOLEAN_ARGUMENT_TYPE_ERROR,
     NON_EMPTY_STRING_ARGUMENT_TYPE_ERROR,
@@ -28,6 +31,8 @@ def _load_config(
     auto_discover: bool = DEFAULT_AUTO_DISCOVER,
 ) -> dict:
     """Load config."""
+    config_path = None
+
     if config_source is None:
         if not auto_discover:
             return {}
@@ -40,27 +45,50 @@ def _load_config(
         else:
             return {}
     elif isinstance(config_source, dict):
-        return config_source
+        data = config_source.copy()
     elif isinstance(config_source, (str, Path)):
         config_path = Path(config_source)
     else:
         raise GlumeValidationError(INVALID_CONFIG_TYPE_ERROR)
 
-    if not config_path.exists():
-        return {}
+    if config_path is not None:
+        if not config_path.exists():
+            return {}
 
-    try:
-        with open(config_path, "rb") as f:
-            data = tomli.load(f)
+        try:
+            with open(config_path, "rb") as f:
+                data = tomli.load(f)
 
-        if not isinstance(data, dict):
-            raise GlumeValidationError(INVALID_CONFIG_FORMAT_ERROR)
+            if not isinstance(data, dict):
+                raise GlumeValidationError(INVALID_CONFIG_FORMAT_ERROR)
 
-        return data
-    except Exception as e:
-        if isinstance(e, GlumeValidationError):
-            raise e
-        raise GlumeValidationError(INVALID_CONFIG_FILE_ERROR.format(error=e))
+        except Exception as e:
+            if isinstance(e, GlumeValidationError):
+                raise e
+            raise GlumeValidationError(INVALID_CONFIG_FILE_ERROR.format(error=e))
+
+    if "custom_template" in data and "custom_template_path" in data:
+        raise GlumeValidationError(CUSTOM_TEMPLATE_CONFIG_CONFLICT_ERROR)
+
+    if "custom_template_path" in data:
+        template_path = data["custom_template_path"]
+
+        if (not isinstance(template_path, (str, Path)) or (isinstance(template_path, str) and not template_path.strip())):
+            raise GlumeValidationError(CUSTOM_TEMPLATE_PATH_TYPE_ERROR)
+
+        template_path = Path(template_path)
+
+        if not template_path.is_absolute() and config_path is not None:
+            template_path = config_path.parent / template_path
+
+        try:
+            data["custom_template"] = template_path.read_text(encoding="utf-8")
+        except Exception as e:
+            raise GlumeValidationError(CUSTOM_TEMPLATE_PATH_ERROR.format(error=e))
+
+        del data["custom_template_path"]
+
+    return data
 
 
 def _validate_non_empty_string(value: Any, name: str) -> None:

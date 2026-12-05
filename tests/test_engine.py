@@ -708,3 +708,57 @@ def test_set_verbose(tmp_path):
     packer.set_verbose(True)
 
     assert packer.verbose is True
+
+
+def test_from_config_with_inline_custom_template(tmp_path):
+    template = "## {{ file.path }}"
+
+    packer = Glume.from_config(
+        config={"custom_template": template},
+        target_dir=tmp_path
+    )
+
+    assert packer.custom_template == template
+
+
+def test_from_config_with_custom_template_path(tmp_path):
+    template_dir = tmp_path / "templates"
+    template_dir.mkdir()
+
+    template_file = template_dir / "report.j2"
+    template_file.write_text("## {{ file.path }}", encoding="utf-8")
+
+    config = tmp_path / ".glume"
+    config.write_text('custom_template_path = "templates/report.j2"\n', encoding="utf-8")
+
+    packer = Glume.from_config(
+        config=config,
+        target_dir=tmp_path
+    )
+
+    assert packer.custom_template == "## {{ file.path }}"
+
+
+def test_from_config_custom_template_argument_precedence(tmp_path):
+    config = {
+        "custom_template": "config template"
+    }
+
+    packer = Glume.from_config(
+        config=config,
+        target_dir=tmp_path,
+        custom_template="explicit template"
+    )
+
+    assert packer.custom_template == "explicit template"
+
+
+def test_from_config_uses_default_custom_template(tmp_path):
+    from glume.params import DEFAULT_TEMPLATE
+
+    packer = Glume.from_config(
+        config={},
+        target_dir=tmp_path
+    )
+
+    assert packer.custom_template == DEFAULT_TEMPLATE
