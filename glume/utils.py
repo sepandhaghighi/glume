@@ -320,16 +320,7 @@ def _build_tree_structure(root_path: Path,
                     continue
 
                 if entry.is_dir():
-                    has_included_files = any(
-                        _matches_patterns(
-                            (Path(current_root) / file).relative_to(root_path).as_posix(),
-                            include_patterns
-                        )
-                        for current_root, _, files in os.walk(entry)
-                        for file in files
-                    )
-
-                    if not has_included_files:
+                    if not _has_included_files(entry, root_path, include_patterns):
                         continue
 
             valid_entries.append(entry)
