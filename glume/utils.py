@@ -261,6 +261,22 @@ def _filter_ignored_directories(
     return filtered, ignored
 
 
+def _has_included_files(
+    directory: Path,
+    target_dir: Path,
+    include_patterns: List[str],
+) -> bool:
+    """Check whether a directory contains files matching include patterns."""
+    return any(
+        _matches_patterns(
+            (Path(current_root) / file).relative_to(target_dir).as_posix(),
+            include_patterns
+        )
+        for current_root, _, files in os.walk(directory)
+        for file in files
+    )
+
+
 def _is_binary_file(file_path: Path) -> bool:
     """
     Determine whether a file contains binary data.
