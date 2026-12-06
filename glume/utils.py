@@ -259,7 +259,7 @@ def _has_included_files(
 ) -> bool:
     """
     Check whether a directory contains files matching include patterns.
-    
+
     :param directory: The directory to search for files matching the include patterns.
     :param target_dir: Root directory containing files to pack.
     :param include_patterns: Optional list of glob patterns for files and directories to include.

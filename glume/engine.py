@@ -19,7 +19,7 @@ from .params import (
     DEFAULT_REPORT_PREFIX,
     DEFAULT_REPORT_TIMESTAMP_FORMAT,
     DEFAULT_REPORT_EXTENSION,
-)   
+)
 from .utils import (
     _load_gitignore_patterns,
     _matches_patterns,
