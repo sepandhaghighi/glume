@@ -307,7 +307,7 @@ class Glume:
         if pattern in patterns and pattern not in DEFAULT_IGNORE_PATTERNS:
             patterns.remove(pattern)
 
-        self._active_ignores = patterns or None
+        self.set_ignore_patterns(patterns)
 
     def set_include_patterns(self, include_patterns: Optional[List[str]]) -> None:
         """
@@ -343,7 +343,7 @@ class Glume:
         if pattern in patterns:
             patterns.remove(pattern)
 
-        self._active_includes = patterns or None
+        self.set_include_patterns(patterns)
 
     def set_include_tree(self, include_tree: bool) -> None:
         """
