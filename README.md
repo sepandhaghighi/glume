@@ -67,31 +67,31 @@ Glume can be used both as a CLI tool and as a Python library.
 ### CLI
 
 ``` bash
-python -m glume
+glume
 ```
 
 Pack a specific directory:
 
 ``` bash
-python -m glume ./my-project
+glume ./my-project
 ```
 
 Save the packed output to a file:
 
 ``` bash
-python -m glume ./my-project -o context.txt
+glume ./my-project -o context.txt
 ```
 
 Print the packed content to standard output:
 
 ```bash
-python -m glume ./my-project --stdout
+glume ./my-project --stdout
 ```
 
 Use a configuration file:
 
 ```bash
-python -m glume ./my-project --config .glume
+glume ./my-project --config .glume
 ```
 
 #### Options
