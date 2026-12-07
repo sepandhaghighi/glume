@@ -264,14 +264,13 @@ def _has_included_files(
     :param target_dir: Root directory containing files to pack.
     :param include_patterns: Optional list of glob patterns for files and directories to include.
     """
-    return any(
-        _matches_patterns(
-            (Path(current_root) / file).relative_to(target_dir).as_posix(),
-            include_patterns
-        )
-        for current_root, _, files in os.walk(directory)
-        for file in files
-    )
+    for current_root, _, files in os.walk(directory):
+        for file in files:
+            file_path = Path(current_root) / file
+            relative_path = file_path.relative_to(target_dir).as_posix()
+            if _matches_patterns(relative_path, include_patterns):
+                return True
+    return False
 
 
 def _is_binary_file(file_path: Path) -> bool:
