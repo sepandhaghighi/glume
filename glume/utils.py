@@ -259,7 +259,7 @@ def _has_included_files(
 ) -> bool:
     """
     Check whether a directory contains files matching include patterns.
-    
+
     :param directory: The directory to search for files matching the include patterns.
     :param target_dir: Root directory containing files to pack.
     :param include_patterns: Optional list of glob patterns for files and directories to include.
@@ -317,12 +317,13 @@ def _build_tree_structure(root_path: Path,
         valid_entries = []
         for entry in entries:
             rel_path = entry.relative_to(root_path)
-            rel_path_str = str(rel_path).replace("\\", "/") + ("/" if entry.is_dir() else "")
-            if _matches_patterns(rel_path_str.rstrip("/"), ignore_patterns):
+            rel_path_str = rel_path.as_posix() + ("/" if entry.is_dir() else "")
+            match_path = rel_path_str.rstrip("/")
+            if _matches_patterns(match_path, ignore_patterns):
                 continue
 
             if include_patterns:
-                if entry.is_file() and not _matches_patterns(rel_path_str.rstrip("/"), include_patterns):
+                if entry.is_file() and not _matches_patterns(match_path, include_patterns):
                     continue
 
                 if entry.is_dir():

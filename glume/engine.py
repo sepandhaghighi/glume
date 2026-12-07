@@ -20,8 +20,11 @@ from .params import (
     DEFAULT_REPORT_TIMESTAMP_FORMAT,
     DEFAULT_REPORT_EXTENSION,
 )
-from .utils import _load_gitignore_patterns, _matches_patterns, _is_binary_file, _load_config
 from .utils import (
+    _load_gitignore_patterns,
+    _matches_patterns,
+    _is_binary_file,
+    _load_config,
     _build_tree_structure,
     _filter_ignored_directories,
     _validate_target_dir,
