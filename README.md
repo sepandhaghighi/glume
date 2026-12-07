@@ -118,7 +118,7 @@ glume ./my-project --config .glume
 
 ### Library
 
-``` python
+```python
 from glume import Glume
 
 packer = Glume(
@@ -167,7 +167,7 @@ result = packer.pack()
 
 You can retrieve file processing statistics after packing:
 
-``` python
+```python
 stats = packer.get_stats()
 
 print(stats["included_count"])
@@ -180,7 +180,7 @@ print(stats["failed_count"])
 
 Glume supports custom Jinja2 templates for formatting the packed output.
 
-``` python
+```python
 custom_template = """
 {% for file in files %}
 ### {{ file.path }}
