@@ -71,6 +71,33 @@ def test_validation_error_for_invalid_include_pattern(tmp_path, pattern):
         Glume(target_dir=tmp_path, include_patterns=[pattern])
 
 
+@pytest.mark.parametrize("patterns", ["*.py", (), 123, {}])
+def test_validation_error_for_invalid_config_ignore_patterns(tmp_path, patterns):
+    with pytest.raises(GlumeValidationError, match="ignore_patterns must be a list of non-empty strings or None"):
+        Glume.from_config(
+            config={"ignore_patterns": patterns},
+            target_dir=tmp_path,
+        )
+
+
+@pytest.mark.parametrize("patterns", ["*.py", (), 123, {}])
+def test_validation_error_for_invalid_config_include_patterns(tmp_path, patterns):
+    with pytest.raises(GlumeValidationError, match="include_patterns must be a list of non-empty strings or None"):
+        Glume.from_config(
+            config={"include_patterns": patterns},
+            target_dir=tmp_path,
+        )
+
+
+@pytest.mark.parametrize("pattern", [123, "", "   ", None])
+def test_validation_error_for_invalid_config_pattern_items(tmp_path, pattern):
+    with pytest.raises(GlumeValidationError, match=r"ignore_patterns\[0\] must be a non-empty string."):
+        Glume.from_config(
+            config={"ignore_patterns": [pattern]},
+            target_dir=tmp_path,
+        )
+
+
 @pytest.mark.parametrize("argument", ["use_gitignore", "include_tree", "verbose"])
 def test_validation_error_for_non_boolean_flags(tmp_path, argument):
     values = {"use_gitignore": False, "include_tree": True, "verbose": False}
