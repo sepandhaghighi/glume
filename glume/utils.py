@@ -88,6 +88,11 @@ def _load_config(
 
         del data["custom_template_path"]
 
+    if "ignore_patterns" in data:
+        _validate_patterns(data["ignore_patterns"], "ignore_patterns")
+    if "include_patterns" in data:
+        _validate_patterns(data["include_patterns"], "include_patterns")
+
     return data
 
 
