@@ -4,7 +4,7 @@
 import os
 import fnmatch
 from pathlib import Path
-from typing import List, Optional, Any, Union, Dict
+from typing import List, Optional, Any, Union, Dict, Tuple
 import tomli
 from .errors import GlumeValidationError
 from .params import (
@@ -232,7 +232,7 @@ def _filter_ignored_directories(
     target_dir: Path,
     ignore_patterns: Optional[List[str]],
     include_patterns: Optional[List[str]],
-) -> tuple:
+) -> Tuple[List[str], List[str]]:
     """
     Filter ignored directories and return their names.
 
@@ -312,7 +312,7 @@ def _build_tree_structure(root_path: Path,
     """
     tree_lines = [f"{root_path.name}/"]
 
-    def _build(dir_path: Path, prefix: str = ""):
+    def _build(dir_path: Path, prefix: str = "") -> None:
         """
         Recursively append directory entries to the tree representation.
 
