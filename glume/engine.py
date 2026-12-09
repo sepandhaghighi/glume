@@ -80,7 +80,7 @@ class Glume:
         self._binary_files: List[str] = []
         self._failed_files: List[Dict[str, str]] = []
 
-    def collect_files(self) -> List[dict]:
+    def collect_files(self) -> List[Dict[str, str]]:
         """Collect readable, non-binary files from the target directory."""
         self._included_files = []
         self._ignored_paths = []
