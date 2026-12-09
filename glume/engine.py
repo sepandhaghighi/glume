@@ -6,7 +6,7 @@ import sys
 from pathlib import Path
 from datetime import datetime
 from uuid import uuid4
-from typing import List, Optional, Union, Dict
+from typing import List, Optional, Union, Dict, Any
 from memor import Prompt, PromptTemplate, TemplateEngine
 from .params import (
     DEFAULT_TEMPLATE,
@@ -132,7 +132,7 @@ class Glume:
 
         return collected_files
 
-    def get_stats(self) -> dict:
+    def get_stats(self) -> Dict[str, Any]:
         """Retrieve statistics about processed files."""
         return {
             "included_count": len(self._included_files),
