@@ -6,7 +6,7 @@ import sys
 from pathlib import Path
 from datetime import datetime
 from uuid import uuid4
-from typing import List, Optional, Union, Dict
+from typing import List, Optional, Union, Dict, Any
 from memor import Prompt, PromptTemplate, TemplateEngine
 from .params import (
     DEFAULT_TEMPLATE,
@@ -80,7 +80,7 @@ class Glume:
         self._binary_files: List[str] = []
         self._failed_files: List[Dict[str, str]] = []
 
-    def collect_files(self) -> List[dict]:
+    def collect_files(self) -> List[Dict[str, str]]:
         """Collect readable, non-binary files from the target directory."""
         self._included_files = []
         self._ignored_paths = []
@@ -132,7 +132,7 @@ class Glume:
 
         return collected_files
 
-    def get_stats(self) -> dict:
+    def get_stats(self) -> Dict[str, Any]:
         """Retrieve statistics about processed files."""
         return {
             "included_count": len(self._included_files),

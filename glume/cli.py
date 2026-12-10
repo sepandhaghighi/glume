@@ -3,6 +3,7 @@
 
 import sys
 import argparse
+from typing import Dict, Any
 from art import text2art
 from typio import type_print, TypeMode
 from pathlib import Path
@@ -18,7 +19,7 @@ def _print_glume_help() -> None:
     type_print(f"Repo : {GLUME_REPO}", mode=TypeMode.CHAR, delay=0.05)
 
 
-def _print_stats(stats: dict) -> None:
+def _print_stats(stats: Dict[str, Any]) -> None:
     """
     Print file processing statistics.
 
@@ -46,7 +47,7 @@ def _print_stats(stats: dict) -> None:
             print(f"    - {file['path']} ({file['error']})", file=sys.stderr)
 
 
-def main():
+def main() -> None:
     """Run the Glume command-line interface."""
     parser = argparse.ArgumentParser(
         description="Glume: A Nano File-to-Text Packer for LLM Context Windows"

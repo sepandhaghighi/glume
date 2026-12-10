@@ -4,7 +4,7 @@
 import os
 import fnmatch
 from pathlib import Path
-from typing import List, Optional, Any, Union
+from typing import List, Optional, Any, Union, Dict, Tuple
 import tomli
 from .errors import GlumeValidationError
 from .params import (
@@ -27,10 +27,16 @@ from .params import (
 
 def _load_config(
     directory: Union[str, Path],
-    config_source: Optional[Union[str, Path, dict]] = None,
+    config_source: Optional[Union[str, Path, Dict[str, Any]]] = None,
     auto_discover: bool = DEFAULT_AUTO_DISCOVER,
-) -> dict:
-    """Load config."""
+) -> Dict[str, Any]:
+    """
+    Load configuration from a file or dictionary.
+
+    :param directory: Directory used for automatic config discovery.
+    :param config_source: Optional config file path or configuration dictionary.
+    :param auto_discover: If True, automatically searches for a .glume file.
+    """
     config_path = None
 
     if config_source is None:
@@ -226,7 +232,7 @@ def _filter_ignored_directories(
     target_dir: Path,
     ignore_patterns: Optional[List[str]],
     include_patterns: Optional[List[str]],
-) -> tuple:
+) -> Tuple[List[str], List[str]]:
     """
     Filter ignored directories and return their names.
 
@@ -306,7 +312,7 @@ def _build_tree_structure(root_path: Path,
     """
     tree_lines = [f"{root_path.name}/"]
 
-    def _build(dir_path: Path, prefix: str = ""):
+    def _build(dir_path: Path, prefix: str = "") -> None:
         """
         Recursively append directory entries to the tree representation.
 
