@@ -1,7 +1,7 @@
 # -*- coding: utf-8 -*-
 """glume params."""
 
-GLUME_VERSION = "0.3"
+GLUME_VERSION = "0.4"
 
 GLUME_REPO = "https://github.com/sepandhaghighi/glume"
 
