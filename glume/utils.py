@@ -102,12 +102,23 @@ def _load_config(
     return data
 
 
+def _validate_boolean(value: Any, name: str) -> None:
+    """
+    Validate a boolean argument.
+
+    :param value: Argument value.
+    :param name: Argument name.
+    """
+    if not isinstance(value, bool):
+        raise GlumeValidationError(BOOLEAN_ARGUMENT_TYPE_ERROR.format(name=name))
+
+
 def _validate_non_empty_string(value: Any, name: str) -> None:
     """
     Validate non-empty string.
 
-    :param value: value
-    :param name: parameter name
+    :param value: Argument value.
+    :param name: Argument name.
     """
     if not isinstance(value, str) or not value.strip():
         raise GlumeValidationError(NON_EMPTY_STRING_ARGUMENT_TYPE_ERROR.format(name=name))
@@ -163,8 +174,7 @@ def _validate_use_gitignore(use_gitignore: Any) -> None:
 
     :param use_gitignore: If True, loads ignore patterns from the root directory's .gitignore file.
     """
-    if not isinstance(use_gitignore, bool):
-        raise GlumeValidationError(BOOLEAN_ARGUMENT_TYPE_ERROR.format(name="use_gitignore"))
+    _validate_boolean(use_gitignore, "use_gitignore")
 
 
 def _validate_include_tree(include_tree: Any) -> None:
@@ -173,8 +183,7 @@ def _validate_include_tree(include_tree: Any) -> None:
 
     :param include_tree: If True, includes the directory tree in the output.
     """
-    if not isinstance(include_tree, bool):
-        raise GlumeValidationError(BOOLEAN_ARGUMENT_TYPE_ERROR.format(name="include_tree"))
+    _validate_boolean(include_tree, "include_tree")
 
 
 def _validate_verbose(verbose: Any) -> None:
@@ -183,8 +192,7 @@ def _validate_verbose(verbose: Any) -> None:
 
     :param verbose: If True, prints warnings when files cannot be read.
     """
-    if not isinstance(verbose, bool):
-        raise GlumeValidationError(BOOLEAN_ARGUMENT_TYPE_ERROR.format(name="verbose"))
+    _validate_boolean(verbose, "verbose")
 
 
 def _load_gitignore_patterns(root_path: Path) -> List[str]:
