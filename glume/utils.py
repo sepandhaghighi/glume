@@ -102,6 +102,17 @@ def _load_config(
     return data
 
 
+def _validate_boolean(value: Any, name: str) -> None:
+    """
+    Validate a boolean argument.
+
+    :param value: Argument value.
+    :param name: Argument name.
+    """
+    if not isinstance(value, bool):
+        raise GlumeValidationError(BOOLEAN_ARGUMENT_TYPE_ERROR.format(name=name))
+
+
 def _validate_non_empty_string(value: Any, name: str) -> None:
     """
     Validate non-empty string.
