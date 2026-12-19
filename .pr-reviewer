@@ -1,0 +1,16 @@
+[reviewer]
+mention = "@osl-pr-reviewer review"
+allowed_users = ["sepandhaghighi"]
+max_diff_chars = 60000
+ignore_patterns = []
+
+[ai]
+provider = "openrouter"
+model = "openrouter/free"
+temperature = 0.1
+timeout = 250
+max_tokens = 131072
+
+[prompt]
+system = """
+"""
