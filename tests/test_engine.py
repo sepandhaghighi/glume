@@ -335,6 +335,20 @@ def test_pack_tree_excludes_directories_without_included_files(tmp_path):
     assert "guide.md" not in result
 
 
+def test_pack_tree_does_not_follow_directory_symlinks(tmp_path):
+    link = tmp_path / "loop"
+
+    try:
+        link.symlink_to(tmp_path, target_is_directory=True)
+    except (NotImplementedError, OSError):
+        pytest.skip("Directory symlinks are not supported")
+
+    result = Glume(tmp_path, custom_template="{{ tree }}").pack()
+
+    assert "└── loop" in result
+    assert result.count("loop") == 1
+
+
 def test_collect_files_tracks_include_excluded_files(tmp_path):
     (tmp_path / "main.py").write_text("python", encoding="utf-8")
     (tmp_path / "readme.md").write_text("markdown", encoding="utf-8")
