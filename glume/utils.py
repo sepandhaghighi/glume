@@ -354,7 +354,7 @@ def _build_tree_structure(root_path: Path,
             connector = "└── " if is_last else "├── "
             tree_lines.append(f"{prefix}{connector}{entry.name}")
 
-            if entry.is_dir():
+            if entry.is_dir() and not entry.is_symlink():
                 extension = "    " if is_last else "│   "
                 _build(entry, prefix + extension)
 
