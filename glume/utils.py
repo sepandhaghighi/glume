@@ -340,13 +340,11 @@ def _build_tree_structure(root_path: Path,
             if _matches_patterns(match_path, ignore_patterns):
                 continue
 
-            if include_patterns:
-                if entry.is_file() and not _matches_patterns(match_path, include_patterns):
-                    continue
+            if include_patterns and entry.is_file() and not _matches_patterns(match_path, include_patterns):
+                continue
 
-                if entry.is_dir():
-                    if not _has_included_files(entry, root_path, include_patterns):
-                        continue
+            if include_patterns and entry.is_dir() and not _has_included_files(entry, root_path, include_patterns):
+                continue
 
             valid_entries.append(entry)
 
