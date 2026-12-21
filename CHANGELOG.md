@@ -8,6 +8,7 @@ and this project adheres to [Semantic Versioning](http://semver.org/spec/v2.0.0.
 ### Changed
 - Validation system modified
 - Directory tree filtering logic simplified
+- Directory tree traversal filesystem error handling bug fixed
 - Recursive directory tree traversal through symbolic links bug fixed
 - Test system modified
 ## [0.4] - 2026-12-11
