@@ -1,6 +1,7 @@
 # -*- coding: utf-8 -*-
 from unittest.mock import patch
 import pytest
+from pathlib import Path
 from glume import Glume
 from glume.params import DEFAULT_IGNORE_PATTERNS
 
@@ -776,3 +777,20 @@ def test_from_config_uses_default_custom_template(tmp_path):
     )
 
     assert packer.custom_template == DEFAULT_TEMPLATE
+
+
+def test_pack_tree_handles_directory_os_error(tmp_path, monkeypatch):
+    (tmp_path / "hello.txt").write_text("hello", encoding="utf-8")
+
+    original_iterdir = Path.iterdir
+
+    def failing_iterdir(path):
+        if path == tmp_path:
+            raise OSError("directory unavailable")
+        return original_iterdir(path)
+
+    monkeypatch.setattr(Path, "iterdir", failing_iterdir)
+
+    result = Glume(tmp_path).pack()
+
+    assert "<folder_structure>" in result
