@@ -1,6 +1,7 @@
 # -*- coding: utf-8 -*-
 from unittest.mock import patch
 import pytest
+from pathlib import Path
 from glume import Glume
 from glume.params import DEFAULT_IGNORE_PATTERNS
 
