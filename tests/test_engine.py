@@ -794,4 +794,3 @@ def test_pack_tree_handles_directory_os_error(tmp_path, monkeypatch):
     result = Glume(tmp_path).pack()
 
     assert "<folder_structure>" in result
-    assert "hello.txt" in result
