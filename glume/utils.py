@@ -67,10 +67,9 @@ def _load_config(
 
             if not isinstance(data, dict):
                 raise GlumeValidationError(INVALID_CONFIG_FORMAT_ERROR)
-
+        except GlumeValidationError:
+            raise
         except Exception as e:
-            if isinstance(e, GlumeValidationError):
-                raise e
             raise GlumeValidationError(INVALID_CONFIG_FILE_ERROR.format(error=e))
 
     if "custom_template" in data and "custom_template_path" in data:
