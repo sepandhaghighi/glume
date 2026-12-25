@@ -100,7 +100,7 @@ class Glume:
             self._ignored_paths.extend(ignored_dirs)
             dirs[:] = filtered_dirs
             for file in files:
-                full_path = Path(root) / file
+                full_path = root / file
                 rel_path_str = full_path.relative_to(self._target_dir).as_posix()
 
                 if _matches_patterns(rel_path_str, self._active_ignores):

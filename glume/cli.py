@@ -158,8 +158,7 @@ def main() -> None:
         out_path = packer.save(args.output)
 
         if args.stdout:
-            with open(out_path, "r", encoding="utf-8") as f:
-                sys.stdout.write(f.read())
+            sys.stdout.write(Path(out_path).read_text(encoding="utf-8"))
 
     except Exception as e:
         print(f"Error during packing: {e}", file=sys.stderr)

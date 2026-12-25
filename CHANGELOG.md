@@ -11,6 +11,9 @@ and this project adheres to [Semantic Versioning](http://semver.org/spec/v2.0.0.
 - Directory tree traversal filesystem error handling bug fixed
 - Recursive directory tree traversal through symbolic links bug fixed
 - Test system modified
+- `_load_config` function modified
+- `collect_files` method modified
+- Command line interface modified
 ## [0.4] - 2026-12-11
 ### Added
 - `custom_template_path` configuration option
