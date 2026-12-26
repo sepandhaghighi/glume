@@ -346,11 +346,17 @@ def test_cli_save_error_exits(monkeypatch, tmp_path, capsys):
 
 
 def test_cli_stdout_keeps_success_message_on_stderr(monkeypatch, tmp_path, capsys):
-    with patch("glume.cli.Glume.pack", return_value="packed content"):
+    packer = MagicMock()
+    packer.save.return_value = tmp_path / "glume_report.txt"
+    packer.pack.return_value = "packed content"
+
+    with patch("glume.cli.Glume.from_config", return_value=packer):
         run_cli(monkeypatch, [str(tmp_path), "--stdout"])
 
     captured = capsys.readouterr()
 
+    packer.save.assert_called_once_with(None)
+    packer.pack.assert_called_once_with()
     assert captured.out == "packed content"
     assert "Context packed successfully" in captured.err
 
