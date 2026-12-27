@@ -75,6 +75,10 @@ class Glume:
             for pattern in git_ignores:
                 self.add_ignore_pattern(pattern)
 
+        self._reset_stats()
+    
+    def _reset_stats(self) -> None:
+        """Reset file collection tracking lists."""
         self._included_files: List[str] = []
         self._ignored_paths: List[str] = []
         self._binary_files: List[str] = []
@@ -82,10 +86,7 @@ class Glume:
 
     def collect_files(self) -> List[Dict[str, str]]:
         """Collect readable, non-binary files from the target directory."""
-        self._included_files = []
-        self._ignored_paths = []
-        self._binary_files = []
-        self._failed_files = []
+        self._reset_stats()
 
         collected_files = []
         for root, dirs, files in os.walk(self._target_dir):
