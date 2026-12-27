@@ -79,6 +79,13 @@ class Glume:
         self._ignored_paths: List[str] = []
         self._binary_files: List[str] = []
         self._failed_files: List[Dict[str, str]] = []
+    
+    def _reset_stats(self) -> None:
+        """Reset file collection tracking lists."""
+        self._included_files: List[str] = []
+        self._ignored_paths: List[str] = []
+        self._binary_files: List[str] = []
+        self._failed_files: List[Dict[str, str]] = []
 
     def collect_files(self) -> List[Dict[str, str]]:
         """Collect readable, non-binary files from the target directory."""
