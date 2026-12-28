@@ -794,3 +794,14 @@ def test_pack_tree_handles_directory_os_error(tmp_path, monkeypatch):
     result = Glume(tmp_path).pack()
 
     assert "<folder_structure>" in result
+
+
+def test_gitignore_skips_root_only_slash_pattern(tmp_path):
+    (tmp_path / ".gitignore").write_text("/\n*.tmp\n", encoding="utf-8")
+    (tmp_path / "keep.txt").write_text("keep", encoding="utf-8")
+    (tmp_path / "drop.tmp").write_text("drop", encoding="utf-8")
+
+    packer = Glume(tmp_path, use_gitignore=True)
+    files = packer.collect_files()
+
+    assert {item["path"] for item in files} == {"keep.txt", ".gitignore"}

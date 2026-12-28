@@ -208,7 +208,9 @@ def _load_gitignore_patterns(root_path: Path) -> List[str]:
                 for line in f:
                     cleaned = line.strip()
                     if cleaned and not cleaned.startswith("#"):
-                        patterns.append(cleaned.lstrip("/"))
+                        pattern = cleaned.lstrip("/").strip()
+                        if pattern:
+                            patterns.append(pattern)
         except Exception:
             pass
     return patterns
