@@ -666,6 +666,17 @@ def test_save_creates_output_file_in_nested_directory(tmp_path):
     assert "hello" in output.read_text(encoding="utf-8")
 
 
+def test_save_creates_missing_parent_directories(tmp_path):
+    (tmp_path / "hello.txt").write_text("hello", encoding="utf-8")
+    output = tmp_path / "nested" / "reports" / "context.txt"
+
+    packer = Glume(tmp_path)
+    result = packer.save(output)
+
+    assert result == output.resolve()
+    assert output.read_text(encoding="utf-8")
+
+
 def test_set_include_patterns(tmp_path):
     packer = Glume(target_dir=tmp_path)
 
