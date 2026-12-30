@@ -12,6 +12,7 @@ and this project adheres to [Semantic Versioning](http://semver.org/spec/v2.0.0.
 - Directory tree filtering logic simplified
 - Directory tree traversal filesystem error handling bug fixed
 - Recursive directory tree traversal through symbolic links bug fixed
+- Missing output parent directory handling bug fixed
 - Test system modified
 - `_load_config` function modified
 - `_load_gitignore_patterns` function modified
