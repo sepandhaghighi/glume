@@ -17,6 +17,8 @@ and this project adheres to [Semantic Versioning](http://semver.org/spec/v2.0.0.
 - `_load_config` function modified
 - `_load_gitignore_patterns` function modified
 - `collect_files` method modified
+- `add_include_pattern` method modified
+- `add_ignore_pattern` method modified
 - Command line interface modified
 ## [0.4] - 2026-12-11
 ### Added
