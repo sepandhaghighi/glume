@@ -333,7 +333,8 @@ class Glume:
         """
         _validate_non_empty_string(pattern, "pattern")
         patterns = list(self._active_includes or [])
-        patterns.append(pattern)
+        if pattern not in patterns:
+            patterns.append(pattern)
         self.set_include_patterns(patterns)
 
     def remove_include_pattern(self, pattern: str) -> None:
