@@ -296,7 +296,8 @@ class Glume:
         """
         _validate_non_empty_string(pattern, "pattern")
         patterns = list(self._active_ignores or [])
-        patterns.append(pattern)
+        if pattern not in patterns:
+            patterns.append(pattern)
         self.set_ignore_patterns(patterns)
 
     def remove_ignore_pattern(self, pattern: str) -> None:
