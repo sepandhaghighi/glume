@@ -816,3 +816,11 @@ def test_gitignore_skips_root_only_slash_pattern(tmp_path):
     files = packer.collect_files()
 
     assert {item["path"] for item in files} == {"keep.txt", ".gitignore"}
+
+
+def test_add_patterns_deduplicates(tmp_path):
+    packer = Glume(target_dir=tmp_path, ignore_patterns=["*.log"], include_patterns=["*.py"])
+    packer.add_ignore_pattern("*.log")
+    packer.add_include_pattern("*.py")
+    assert packer.ignore_patterns.count("*.log") == 1
+    assert packer.include_patterns.count("*.py") == 1
